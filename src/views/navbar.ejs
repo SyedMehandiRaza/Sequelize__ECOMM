@@ -1,0 +1,29 @@
+<nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand"><h2>E-COMMERCE</h2></a>
+
+    <% if (isAuthenticated) { %>
+    <form class="d-flex" role="search">
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="Search"
+        aria-label="Search"
+      />
+      <button class="btn btn-outline-info" type="submit">Search</button>
+    </form>
+    <div>
+      <button style="border: none">
+        <a href="/api/products/createProduct" class="btn btn-outline-primary">Add Product</a>
+      </button>
+      <button style="border: none">
+        <a href="/api/cart" class="btn btn-outline-success">Cart</a>
+      </button>
+      <form action="/api/auth/logout" method="POST" style="display:inline;">
+        <button type="submit" class="btn btn-outline-danger">Logout</button>
+      </form>
+
+    </div>
+    <% }%>
+  </div>
+</nav>

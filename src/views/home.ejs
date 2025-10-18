@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce | Home</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f9fafb;
+        font-family: 'Poppins', sans-serif;
+      }
+      .carousel-inner img {
+        height: 420px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .product-card {
+        transition: all 0.3s ease-in-out;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      }
+      .card-body {
+        background-color: #fff;
+        border-radius: 0 0 12px 12px;
+      }
+      .btn-cart {
+        background-color: #198754;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px;
+      }
+      .btn-cart:hover {
+        background-color: #157347;
+      }
+    </style>
+  </head>
+
+  <body>
+    <%- include('navbar.ejs', { isAuthenticated: isAuthenticated }) %>
+
+    <div id="carouselExampleIndicators" class="carousel slide container mt-3">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner rounded">
+        <div class="carousel-item active">
+          <img src="/images/C_1.jpg" class="d-block w-100" alt="banner" />
+        </div>
+        <div class="carousel-item">
+          <img src="/images/C_2.jpg" class="d-block w-100" alt="banner" />
+        </div>
+        <div class="carousel-item">
+          <img src="/images/C_3.jpg" class="d-block w-100" alt="banner" />
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <div class="container my-5">
+      <h2 class="mb-4 fw-semibold text-center">Latest Products</h2>
+
+      <div class="row g-4 justify-content-center">
+        <% if (products && products.length > 0) { %>
+          <% products.forEach(product => { %>
+            <div class="col-md-3 col-sm-6">
+  <div class="card product-card h-100">
+    <img src="<%= product.imageUrl %>" class="card-img-top" alt="<%= product.name %>" />
+    <div class="card-body text-center">
+      <h6 class="fw-bold"><%= product.name %></h6>
+      <p class="text-muted mb-1"><%= product.category %></p>
+      <p class="fw-semibold mb-2">₹<%= product.price %></p>
+      
+      <form action="/api/cart/add" method="POST">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn-cart mb-2">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+          <% }) %>
+        <% } else { %>
+          <p class="text-center text-muted">No products available.</p>
+        <% } %>
+      </div>
+    </div>
+
+
+
+
+   <%- include('pagination.ejs') %>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
